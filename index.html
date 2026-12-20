@@ -81,6 +81,7 @@
         <div class="nav-group">
           <p class="nav-title">Evidence</p>
           <a href="#results">Measured results</a>
+          <a href="#benchmarks">Benchmarks</a>
           <a href="#calculator">Metrics calculator</a>
         </div>
         <div class="nav-group">
@@ -1075,6 +1076,106 @@ clf.failed_models_                   # {model: reason}</code></pre></div>
             <figcaption><strong>Variance plot</strong><span>Reduction, Wine (PCA)</span></figcaption>
           </figure>
         </div>
+      </section>
+
+      <!-- ============ BENCHMARKS ============ -->
+      <section id="benchmarks" data-title="Benchmarks">
+        <h2>Benchmarks</h2>
+        <p>A local benchmark of <code>multimodel-analysis</code> 0.6.1 from PyPI, run on 20 December 2026. It covers classification and regression: speed against a hand-written loop, code length, scores for 30 models and failure handling. Clustering, anomaly detection and reduction were not benchmarked. These runs use a 70/30 split, so the scores differ from <a href="#results">Measured results</a>, which uses 80/20.</p>
+
+        <div class="facts">
+          <div><span class="k">Model runs</span><span class="v">30 of 30 completed</span></div>
+          <div><span class="k">Speed vs. loop</span><span class="v">About the same</span></div>
+          <div><span class="k">Example code</span><span class="v">16 lines to 4</span></div>
+          <div><span class="k">Downloads</span><span class="v">13,387 (PePy)</span></div>
+        </div>
+
+        <h3 id="bench-speed">Speed against a hand-written loop</h3>
+        <p>Median time from input arrays to ranked table, for the default model suites.</p>
+        <div class="table-wrap">
+          <table class="doc-table" aria-label="Median time of a hand-written loop and the package">
+            <thead><tr><th scope="col">Default suite</th><th scope="col" class="num">Loop, 1 job</th><th scope="col" class="num">Package, 1 job</th><th scope="col" class="num">Package, all jobs</th><th scope="col" class="num">Loop &divide; all jobs</th><th scope="col" class="num">95% interval</th></tr></thead>
+            <tbody>
+              <tr><td>8 classifiers</td><td class="num">481.7 ms</td><td class="num">472.1 ms</td><td class="num">496.8 ms</td><td class="num">0.97&times;</td><td class="num">0.88&ndash;1.00&times;</td></tr>
+              <tr><td>9 regressors</td><td class="num">259.8 ms</td><td class="num">245.0 ms</td><td class="num">257.7 ms</td><td class="num">1.01&times;</td><td class="num">0.97&ndash;1.07&times;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">A ratio of 1&times; means equal speed. The package trains models one after another, so expect the run time of a loop you would write yourself, not a speed-up. The benefit is less code and a consistent report.</p>
+        <p>Each variant ran once to warm up, then nine times in rotating order. The loop used the same model factories, splits, scaling, metric functions and ranked report as the package. Data loading, imports and plotting were not timed. All 54 timed suites passed the metric comparison. The all-jobs setting passes <code>n_jobs=-1</code> to estimators that support it; native math threads were limited to one.</p>
+
+        <h3 id="bench-code">Lines of code</h3>
+        <p>One example compared linear regression, ridge, lasso and a decision tree. A manual function needed 16 non-blank body lines and the package needed 4, a 75% reduction. Both returned the same ranking, and the same MAE, MSE, RMSE and R&sup2; within numeric tolerance. The count excludes imports, function signatures and data loading. It measures this example only, not developer time.</p>
+
+        <h3 id="bench-classification">Classification: 14 models</h3>
+        <p>Breast Cancer Wisconsin: 569 rows, 30 features, 171 test rows, stratified split. F1 is weighted by class frequency.</p>
+        <div class="table-wrap">
+          <table class="doc-table" aria-label="Classification benchmark scores">
+            <thead><tr><th scope="col">Model</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">F1</th></tr></thead>
+            <tbody>
+              <tr><td>Logistic Regression</td><td class="num">98.83%</td><td class="num">0.988</td></tr>
+              <tr><td>SVM</td><td class="num">97.66%</td><td class="num">0.977</td></tr>
+              <tr><td>Neural Network (MLP)</td><td class="num">97.08%</td><td class="num">0.971</td></tr>
+              <tr><td>Extra Trees</td><td class="num">97.08%</td><td class="num">0.971</td></tr>
+              <tr><td>KNN</td><td class="num">96.49%</td><td class="num">0.965</td></tr>
+              <tr><td>Linear SVM</td><td class="num">96.49%</td><td class="num">0.965</td></tr>
+              <tr><td>Hist Gradient Boosting</td><td class="num">95.91%</td><td class="num">0.959</td></tr>
+              <tr><td>AdaBoost</td><td class="num">95.91%</td><td class="num">0.959</td></tr>
+              <tr><td>Gradient Boosting</td><td class="num">94.74%</td><td class="num">0.947</td></tr>
+              <tr><td>Ridge Classifier</td><td class="num">94.15%</td><td class="num">0.941</td></tr>
+              <tr><td>Naive Bayes</td><td class="num">93.57%</td><td class="num">0.935</td></tr>
+              <tr><td>Random Forest</td><td class="num">93.57%</td><td class="num">0.936</td></tr>
+              <tr><td>Linear Discriminant Analysis</td><td class="num">93.57%</td><td class="num">0.935</td></tr>
+              <tr><td>Decision Tree</td><td class="num">91.81%</td><td class="num">0.918</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="bench-regression">Regression: 16 models</h3>
+        <p>Diabetes: 442 rows, 10 features, 133 test rows.</p>
+        <div class="table-wrap">
+          <table class="doc-table" aria-label="Regression benchmark scores">
+            <thead><tr><th scope="col">Model</th><th scope="col" class="num">R&sup2;</th><th scope="col" class="num">RMSE</th></tr></thead>
+            <tbody>
+              <tr><td>Extra Trees</td><td class="num">0.498</td><td class="num">52.04</td></tr>
+              <tr><td>SVR</td><td class="num">0.489</td><td class="num">52.55</td></tr>
+              <tr><td>Elastic Net</td><td class="num">0.479</td><td class="num">53.03</td></tr>
+              <tr><td>Bayesian Ridge</td><td class="num">0.479</td><td class="num">53.06</td></tr>
+              <tr><td>Lasso Regression</td><td class="num">0.478</td><td class="num">53.08</td></tr>
+              <tr><td>Ridge Regression</td><td class="num">0.478</td><td class="num">53.10</td></tr>
+              <tr><td>Linear Regression</td><td class="num">0.477</td><td class="num">53.12</td></tr>
+              <tr><td>Huber</td><td class="num">0.476</td><td class="num">53.19</td></tr>
+              <tr><td>Random Forest</td><td class="num">0.470</td><td class="num">53.47</td></tr>
+              <tr><td>AdaBoost</td><td class="num">0.467</td><td class="num">53.62</td></tr>
+              <tr><td>Linear SVR</td><td class="num">0.452</td><td class="num">54.38</td></tr>
+              <tr><td>Neural Network (MLP)</td><td class="num">0.435</td><td class="num">55.24</td></tr>
+              <tr><td>Gradient Boosting</td><td class="num">0.430</td><td class="num">55.46</td></tr>
+              <tr><td>Hist Gradient Boosting</td><td class="num">0.417</td><td class="num">56.10</td></tr>
+              <tr><td>KNN</td><td class="num">0.393</td><td class="num">57.25</td></tr>
+              <tr><td>Decision Tree</td><td class="num">&minus;0.053</td><td class="num">75.41</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">Each table is a single holdout split, also used for ranking. Keep a separate test set to estimate how well the chosen model generalises.</p>
+
+        <h3 id="bench-runs">Full suite runs and failure handling</h3>
+        <ul class="plain">
+          <li>The full suites, including PNG export, took 1.52 s for classification and 0.92 s for regression (one run each).</li>
+          <li>The optional XGBoost, LightGBM and CatBoost models were not included.</li>
+          <li>The classifier SVM issued a deprecation warning. The regression MLP reached its 500-iteration limit without converging.</li>
+          <li>In a fault test for each task, the package recorded one deliberately invalid estimator as failed and still evaluated the model after it.</li>
+        </ul>
+
+        <h3 id="bench-downloads">Downloads</h3>
+        <p><a href="https://pepy.tech/projects/multimodel-analysis" target="_blank" rel="noopener">PePy</a> reported 13,387 total downloads on 20 December 2026. PyPI Stats reported 2 for the last day, 50 for the last week and 367 for the last month. Download counts can include automated and repeated installs.</p>
+
+        <h3 id="bench-method">Test conditions</h3>
+        <ul class="plain">
+          <li>One laptop: Windows, Intel Core Ultra 7 258V, CPython 3.13.15, datasets from scikit-learn 1.10.0. Timings vary with hardware, power state and background work.</li>
+          <li>Split 70% train and 30% test with seed 42; <code>StandardScaler</code> fitted on the training rows only.</li>
+          <li>Time measured with <code>perf_counter</code>. Intervals come from 10,000 paired bootstrap resamples of the timing rounds (seed 42, 2.5th to 97.5th percentile).</li>
+          <li>The PyPI wheel was tested. It differs from the GitHub source in two files (report-state clearing and categorical preprocessing); the tests used fresh instances and numeric inputs.</li>
+        </ul>
       </section>
 
       <!-- ============ CALCULATOR ============ -->

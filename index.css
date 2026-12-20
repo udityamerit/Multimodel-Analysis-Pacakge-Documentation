@@ -231,6 +231,8 @@ ul.inline-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; 
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 8px 20px; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .table-wrap .doc-table { margin: 0; }
+.doc-table th.num, .doc-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doc-table th.num { white-space: normal; }
 .table-wrap th:first-child, .table-wrap td:first-child { padding-left: 16px; }
 
 /* ---------- callouts, steps, release ---------- */

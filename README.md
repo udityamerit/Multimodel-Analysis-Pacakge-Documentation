@@ -44,7 +44,7 @@ This repository holds the source of the documentation website for [`multimodel-a
 | :--- | :--- |
 | **Getting started** | Introduction, installation for Windows, macOS, Linux and Conda, a quickstart for every analyser, and help choosing the right class |
 | **Guides** | How it works, choosing models, classification and regression, tuning and cross-validation, clustering, anomaly detection, dimensionality reduction, explainability, reports and saving models, reading the results |
-| **Evidence** | Measured results for all five analysers (interactive explorer, 13 charts) and a confusion-matrix metrics calculator |
+| **Evidence** | Measured results for all five analysers (interactive explorer, 13 charts), a benchmark of classification and regression, and a confusion-matrix metrics calculator |
 | **Reference** | Model reference (69 models with keys and tuned parameters) and a searchable 112-entry API reference |
 | **More** | Limitations, troubleshooting, full changelog (0.1.4 to 0.6.1), links and resources, licence |
 
@@ -97,6 +97,8 @@ clf.show_tabular_report(results)
 ## Where the numbers come from
 
 The results explorer reads `assets/data/results.json`, and the charts in `assets/img/` are the package's own output. Both were produced by running version 0.6.1 on scikit-learn's bundled datasets with `test_size=0.2`, `scaled_data=True` and `random_state=42` (clustering used `n_clusters=3`, reduction 2 components). Timings depend on the machine, so treat them as indicative.
+
+The **Benchmarks** section is separate: a local run of 0.6.1 on 20 December 2026 with a 70/30 split, written directly into `index.html`.
 
 ## Repository layout
 
